@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>검색 결과: {{ keyword }}</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        h1 { color: blue; }
+        a { text-decoration: none; }
+        .job-card { 
+            border: 1px solid #ddd; 
+            padding: 10px; 
+            margin-bottom: 10px; 
+            border-radius: 5px; 
+        }
+        .job-card h3 { margin: 0 0 5px 0; }
+        .job-card p { margin: 0; color: #555; }
+        .job-card a { color: blue; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <a href="/"> &larr; 홈으로 돌아가기</a>
+    
+    <h1>
+        '{{ keyword }}' (으)로
+        <span style="color: red;">{{ total }}</span> 개의 직업을 찾았어요!
+    </h1>
+
+    {% for job in jobs %}
+        <div class="job-card">
+            <h3>{{ job.title }}</h3>
+            <p>{{ job.company }}</p>
+            <a href="{{ job.link }}" target="_blank">지원하러 가기 &rarr;</a>
+        </div>
+    {% endfor %}
+
+</body>
+</html>
